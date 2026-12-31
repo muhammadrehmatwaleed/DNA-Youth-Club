@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  :root {
+    --dna-forest-darkest: #01140e;
+    --dna-forest-deep: #021a12;
+    --dna-forest-body: #032318;
+    --dna-forest-card: #042e20;
+    --dna-forest-surface: #063d2b;
+    --dna-forest-border: rgba(52, 211, 153, 0.18);
+    --dna-white-pure: #ffffff;
+    --dna-white-soft: #f8fafc;
+    --dna-white-muted: #e2e8f0;
+    --dna-emerald-glow: #10b981;
+    --dna-mint-bright: #34d399;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #021a12;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased;
+    margin: 0;
+    color: #f1fbf5;
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.18), transparent 70%),
+      radial-gradient(circle at 10% 25%, rgba(5, 150, 105, 0.12), transparent 35rem),
+      radial-gradient(circle at 90% 75%, rgba(16, 185, 129, 0.08), transparent 30rem),
+      linear-gradient(175deg, #01140e 0%, #021a12 35%, #032318 70%, #01140e 100%);
+    background-attachment: fixed;
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  p {
+    color: rgba(241, 251, 245, 0.85);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: #10b981;
+    color: #021a12;
+  }
+
+  /* Sleek modern emerald scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #01140e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+    border: 2px solid #01140e;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  }
+
+  a, button, input, textarea, select {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: #021a12;
+  }
+}
+
+@layer components {
+  /* High Impact Modern Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 font-bold transition-all duration-300 select-none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* 20% White High Contrast Button */
+  .btn-pro-white {
+    @apply btn text-emerald-950 bg-white font-extrabold;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 25px rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-pro-white:hover {
+    @apply bg-emerald-50 text-emerald-900;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 35px rgba(255, 255, 255, 0.45);
+  }
+
+  /* Emerald Glow Primary Button */
+  .btn-pro-emerald {
+    @apply btn text-white;
+    background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
+    box-shadow: 0 10px 25px rgba(4, 120, 87, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+
+  .btn-pro-emerald:hover {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 60%, #059669 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(16, 185, 129, 0.45), 0 0 0 3px rgba(52, 211, 153, 0.2);
+  }
+
+  /* Frosted Glass Outline Button */
+  .btn-pro-glass {
+    @apply btn text-white border;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-pro-glass:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Compatibility with existing .btn-primary and .btn-secondary */
+  .btn-primary {
+    @apply btn-pro-emerald;
+  }
+
+  .btn-secondary {
+    @apply btn-pro-glass;
+  }
+
+  /* Containers & Layouts */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 relative overflow-hidden;
+  }
+
+  /* 80% Dark Green Glass Card Systems */
+  .glass-card,
+  .card,
+  .glass-card-pro {
+    position: relative;
+    border: 1px solid rgba(52, 211, 153, 0.16);
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, rgba(4, 46, 32, 0.85) 0%, rgba(2, 26, 18, 0.92) 100%);
+    box-shadow: 0 20px 45px rgba(1, 20, 14, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+  }
+
+  .card-hover {
+    transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 300ms ease, box-shadow 300ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-6px);
+    border-color: rgba(52, 211, 153, 0.45);
+    box-shadow: 0 25px 55px rgba(0, 20, 14, 0.6), 0 0 20px rgba(16, 185, 129, 0.15);
+  }
+
+  /* Form Elements */
+  .form-label {
+    @apply block text-sm font-bold text-white mb-2 tracking-wide;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    @apply w-full rounded-xl outline-none transition-all duration-300;
+    color: #ffffff;
+    background: rgba(1, 22, 15, 0.8);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    padding: 0.85rem 1.15rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .form-textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: rgba(209, 250, 229, 0.45);
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    border-color: #34d399;
+    background: rgba(2, 30, 21, 0.95);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2), 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Badge pill */
+  .badge-emerald {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    color: #6ee7b7;
+  }
+
+  .badge-white {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+
+  /* Gradient Text */
+  .gradient-text,
+  .text-gradient-emerald {
+    background: linear-gradient(120deg, #ffffff 0%, #a7f3d0 40%, #34d399 75%, #10b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-white {
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-title {
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] text-white tracking-tight;
+  }
+
+  /* Ambient light overlay for sections */
+  .bg-ambient-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(52, 211, 153, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glow-emerald {
+    filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.45));
+  }
+
+  .glow-white {
+    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,20 @@
+# https://www.robots.txt.org/robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://dnayouthclub.com/sitemap.xml
+
+# Directories
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+
+# Files
+Disallow: /*.json$
+Disallow: /*.js$
+Disallow: /*.css$
+Allow: /static/
+
+# Crawl delay
+Crawl-delay: 10

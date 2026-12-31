@@ -1,0 +1,142 @@
+/* App-specific styles */
+
+/* DNA Strand Animation in Forest & Mint */
+.dna-strand {
+  position: relative;
+  width: 100px;
+  height: 200px;
+}
+
+.dna-strand::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, #10b981, #34d399, #ffffff, #059669);
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.6));
+}
+
+/* Loading Animation */
+.loading-dna {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #021a12;
+}
+
+.loading-dna .dna-strand {
+  animation: rotate 2.5s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Custom Scroll Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Energetic Ambient Glow Blobs */
+.shape-blob {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.05) 70%, transparent 100%);
+  height: 380px;
+  width: 380px;
+  border-radius: 50%;
+  filter: blur(60px);
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatSlow 8s ease-in-out infinite alternate;
+}
+
+.shape-blob.two {
+  height: 480px;
+  width: 480px;
+  right: -100px;
+  top: 15%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, rgba(4, 120, 87, 0.05) 70%, transparent 100%);
+}
+
+.shape-blob.three {
+  height: 320px;
+  width: 320px;
+  left: 10%;
+  bottom: 10%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(16, 185, 129, 0.04) 70%, transparent 100%);
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-25px) scale(1.05); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Custom Button Glow */
+.btn-glow {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 35px rgba(16, 185, 129, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Loading Spinner */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(16, 185, 129, 0.2);
+  border-top: 3px solid #34d399;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Toast Customization */
+.Toastify__toast {
+  border-radius: 14px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.Toastify__toast--success {
+  background: linear-gradient(135deg, #022c1d, #044b32) !important;
+  color: #f0fdf4 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.3) !important;
+}
+
+.Toastify__toast--error {
+  background: linear-gradient(135deg, #450a0a, #7f1d1d) !important;
+  color: #fef2f2 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.Toastify__toast--info {
+  background: linear-gradient(135deg, #022c1d, #063d2b) !important;
+  color: #ecfdf5 !important;
+}
